@@ -1,0 +1,14 @@
+node_modules
+.next
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+playwright-report
+test-results
+/coverage
+.DS_Store
+/dist-pages
+/web/test-results
+/web/playwright-report
