@@ -1,0 +1,19 @@
+name: Import uploaded VIA source
+on:
+  push:
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Expand initial source upload
+        run: |
+          if [ ! -f via-finland-source.zip ]; then exit 0; fi
+          unzip -o via-finland-source.zip -x '.github/*'
+          git rm via-finland-source.zip
+          git add --all
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import complete VIA app source and documentation'
+          git push origin HEAD:main
