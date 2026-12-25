@@ -1,116 +1,96 @@
-# VIA ↗
+# VIA — How to open and use it
 
-### One way to get there.
+Plan public transport journeys across Finland using real addresses, timetables and available realtime information.
 
-A connected public transport app for Finland, designed to grow country by country. Search local and long-distance journeys across buses, trains, trams, metro and ferries in one place.
+## 1. Open VIA
 
-**[Open the GitHub Pages app](https://sucram14.github.io/via-finland/)** · [Deployment guide](docs/DEPLOYMENT.md) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md)
+### [Open the VIA app](https://sucram14.github.io/via-finland/)
 
-![VIA desktop preview](docs/screens/pages-home-1440.png)
+Click the link above on your phone, tablet or computer. You can use the published app immediately without downloading the repository, creating an account or setting up an API key. The transport backend is already connected.
 
-## Applications and service
+An internet connection is needed for new address searches, journeys and live departures. Choose **EN**, **FI** or **SV** in the top bar to change the language. The instructions below use the English button names.
 
-| Application | Location | Purpose |
-|---|---|---|
-| GitHub Pages app | `web/` | Address-based journey planner connected to the Finland backend |
-| Deployed transport API | `backend/` | Worker service for geocoding, routing and transport data; server secret required |
-| Full live app and API | `src/` | Next.js app with Digitransit routing, geocoding, departures, stop details, alerts, bikes and supported live vehicle feeds |
+## 2. Search from one address to another
 
-The Pages app defaults to the deployed [Finland backend](https://via-finland-api-sucram14.agreeablepartridge16.chatgpt.site). **Activation still requires the owner’s Digitransit key.** Until configured, searches show an explicit setup error. Live API failures never fall back to example journeys. GitHub Pages serves the frontend; the separate Worker runs the API. Explicit `?preview=1` enables labelled examples for development.
+1. Open **Plan a journey**.
+2. In **From**, replace the starting place with your street address, including its number and city.
+3. Wait for suggestions, then **select the correct address from the list**.
+4. Enter your destination in **To** and select its suggestion too.
+5. Keep **Leave now**, or choose **Depart at** or **Arrive by** and set a date and time. Times use Finland's time zone.
+6. Press **Find my way**.
 
-## Included
+**Try this first:**
 
-- Journey planner with place suggestions, swap, depart-at and arrive-by controls.
-- Train, bus, tram, metro and ferry filters; accessibility, walking and transfer preferences.
-- MapLibre map, route details, operator ticket links, source labels and unknown-fare handling.
-- Departures and provider disruption alerts when a live backend is connected.
-- Saved journeys on the device, shareable address searches with coordinates and calendar export.
-- Multi-stop trip builder, with each leg planned independently.
-- Finnish, Swedish and English core controls; the full Next.js application has broader translations.
-- Mobile layouts, keyboard suggestions, semantic forms, focus states and reduced-motion support.
-- Installable manifest and offline caching of the static shell and previously loaded assets. Live API responses are never cached by the Pages service worker.
-- Strict TypeScript, unit/API/browser tests, CI and an automatic Pages publishing workflow.
-- A transport-provider interface for additional countries, plus launch and expansion documentation.
+| Field | Enter and select |
+|---|---|
+| From | Mannerheimintie 1, Helsinki |
+| To | Piispansilta 9, Espoo |
 
-## Quick start
+These are real addresses tested with the live service. The route and travel time depend on when you search.
 
-Use Node.js **24 LTS** and npm.
+Include the city if a street name exists in several places. Selecting a suggestion supplies the coordinates needed to plan the journey. Use the swap button between the fields to reverse the trip.
+
+## 3. Choose a connection
+
+Under **Your connections**, compare departure and arrival times, journey time, changes and walking distance. Click a connection to open its instructions.
+
+The details show walking sections, stops, line numbers, destinations, operators and available service alerts. **Realtime estimate** means an estimate was available when fetched. **Scheduled / live status unverified** means you should use the timetable information and check for updates.
+
+The map shows the selected route. On a phone, tap **Map** to open it and **Back to journey** to return.
+
+Use the train, bus, tram, metro and ferry buttons to filter transport. **Journey options** includes **Step-free journey**, **Fewer changes** and **Less walking**. Accessibility information depends on the operator's data.
+
+Use **Check tickets with the operator** in the details to check tickets. If a price is missing or says **Check fare**, confirm it with the operator. VIA does not sell tickets or provide one ticket valid on every operator.
+
+## 4. Check nearby departures
+
+1. Open **Departures**.
+2. Search for a station or stop and select a suggestion.
+3. Press **Show departures**.
+
+The list shows nearby services, destinations, times and available live or cancellation status. Departures depend on the selected location and the provider's coverage.
+
+## 5. Save, share or add a journey to your calendar
+
+- **Save journey:** keeps a connection in **Saved** in this browser on this device. Use **Search again** for current results before travelling.
+- **Share journey:** copies a search link you can send to someone. They open it and press **Find my way** for fresh results. The link includes endpoint names and coordinates, so check it before sharing a private address.
+- **Add to calendar:** downloads an `.ics` file. Open it with your calendar app. Calendar entries are snapshots and do not update automatically.
+
+## 6. Plan several stops
+
+Open **My trips**, pick places from the available lists and use **Add a stop** as needed. Press **Plan this leg** between two places to search that part of the trip.
+
+Each leg is planned independently. Choose its departure time and allow enough time between connections. For a specific street address, use **Plan a journey**.
+
+## If something does not work
+
+| Problem | What to try |
+|---|---|
+| My address is not found | Include the street number and city. Check spelling and wait for suggestions. |
+| The search asks me to choose places | Select a suggestion in both **From** and **To** before searching. |
+| No connections appear | Check the date and time, try another time, or loosen the transport and journey filters. Some services run infrequently. |
+| The page shows **Preview mode** | Open the normal [VIA app link](https://sucram14.github.io/via-finland/) again to use the connected service. |
+| The page shows a connection or service error | Check your internet connection, reload and retry later. **Live data setup required** needs attention from the service owner. |
+| A saved journey looks old | Open **Saved** and press **Search again**. Saved times are not live. |
+| Saved journeys disappeared | They belong to the browser and device where you saved them. Clearing browser data or changing browsers can remove access to them. |
+
+## Coverage and data
+
+VIA currently focuses on Finland. Routes, departures, fares and accessibility follow operators' data through [Digitransit](https://digitransit.fi/en/developers/). Coverage does not include every Finnish service, and worldwide routing is a future goal. Check current operator information before travelling.
+
+Real address and journey searches were verified on 25 December 2026. See the [verification notes](docs/VERIFICATION.md) for what was tested.
+
+## For developers and people hosting their own copy
+
+To work on the source, start with the [deployment guide](docs/DEPLOYMENT.md), [backend instructions](backend/README.md), [architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md).
+
+With Node.js 24 and npm installed, run these commands from the repository folder:
 
 ```bash
-git clone https://github.com/Sucram14/via-finland.git
-cd via-finland
 npm ci
 npm run pages:dev
 ```
 
-Open the address printed by Vite. Live search accepts a street, number and city, for example **Mannerheimintie 1, Helsinki**. Select a geocoded suggestion for both endpoints. For offline UI development, append `?preview=1`; examples are limited to the corridors in `web/data.ts`.
+Open the local address printed in the terminal. Your own backend deployment needs its own server-side Digitransit configuration; the public app's key is not included in this repository.
 
-```bash
-npm run pages:build     # static output: dist-pages/
-npm run pages:preview   # inspect the production build locally
-```
-
-## Running live routing
-
-The deployed Worker source, endpoint tests and build instructions are in [`backend/`](backend/README.md). Its runtime secret is configured through the hosting environment, independently from GitHub Pages. `/api/health` reports whether activation is pending. A successful live request is needed to verify the key and subscription.
-
-For the alternative full Next.js application:
-
-1. Register with [Digitransit](https://portal-api.digitransit.fi/) and obtain the appropriate API subscription key.
-2. Copy `.env.example` to `.env.local` and set `DIGITRANSIT_KEY`.
-3. Keep the key **server-side**. Never prefix it with `NEXT_PUBLIC_` or `VITE_`, paste it in the Pages settings, or commit `.env.local`.
-4. Run `npm run dev`, then open `http://localhost:3000` for the full live app.
-5. To connect Pages to a deployed backend, set `ALLOWED_ORIGINS=https://sucram14.github.io` on the server. In Pages → Settings, enter the server’s HTTPS URL. No repository path belongs in the allowed origin.
-
-```bash
-npm run build
-npm start
-```
-
-The server can run on a Next.js-compatible host or with the included Dockerfile. See [DEPLOYMENT.md](docs/DEPLOYMENT.md). Digitransit account registration and API subscriptions remain the owner’s responsibility.
-
-## Deploying GitHub Pages
-
-The workflow [pages.yml](.github/workflows/pages.yml) checks types, lints, runs the test suites, builds the static app and publishes `dist-pages/`. Enable **Settings → Pages → Source → GitHub Actions**, then push to `main` or run the workflow manually. Relative asset URLs and hash navigation support repository subpaths and page reloads.
-
-## Validation
-
-```bash
-npm run check            # types, lint, domain/API tests, Next.js build
-npm run pages:build
-npx playwright install chromium
-CI=true npm run pages:test
-npm run test:live        # optional, requires .env.local and a real key
-```
-
-On Windows PowerShell, use `$env:CI='true'; npm run pages:test`. Local browser tests use the installed Chrome unless `CI` is set; CI installs isolated Chromium. Tests run at 1440 px and 390 px. External map calls are blocked in automated flow tests; real map loading is a separate manual check. The inherited `npm run e2e` suite tests the full live app separately.
-
-See [verification notes](docs/VERIFICATION.md) for results and unverified integrations. New screenshots use the `pages-` prefix; other images and baseline metrics came from the provided example.
-
-## Coverage and limitations
-
-Actual coverage follows available operator feeds, not every bus in Finland. Realtime, accessible boarding and fares depend on the source. VIA does not sell a universal ticket. International coverage, accounts, cross-device sync and payments are roadmap work. A live API failure is never hidden with sample results.
-
-## Project layout
-
-```text
-web/                    GitHub Pages React app and browser tests
-backend/                Deployed Worker API source and endpoint tests
-src/app/                Full Next.js UI and API routes
-src/providers/          TransitProvider interface and data adapters
-src/domain/             Shared times, fares, ranking, alerts, sharing
-src/server/             Validation, rate limits, CORS, caching and logging
-src/i18n/               Full-app translations
-tests/                  Unit, API, fixture, live and original E2E tests
-public/                 Full-app icons and service worker
-docs/                   Architecture, APIs, launch plan and screenshots
-.github/workflows/      CI and Pages deployment
-```
-
-## Data and provenance
-
-Based on the VIA example folder supplied for this project. The Next.js app, domain code, provider adapters and original tests are retained and extended. The Pages app and deployment documentation are new. Historical example briefs are archived under `docs/reference/`; they are reference documents, not current project instructions.
-
-Routing integration: [Digitransit](https://digitransit.fi/en/developers/) and its upstream operators. Map: [OpenFreeMap](https://openfreemap.org/), © OpenMapTiles, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Fonts: Hanken Grotesk and Bodoni Moda under included SIL Open Font Licences. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-The supplied project declares `UNLICENSED`; this derivative retains that status rather than inventing a licence for supplied code. VIA is independent of HSL and transport operators.
+VIA is independent of HSL and transport operators. Map: OpenFreeMap, © OpenMapTiles and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Based on the supplied VIA example; its `UNLICENSED` status is retained. See [third-party notices](THIRD_PARTY_NOTICES.md).
