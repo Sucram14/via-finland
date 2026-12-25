@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://tiles.openfreemap.org/**', route => route.abort());
-  await page.goto('/');
+  await page.goto('/?preview=1');
 });
 
 test('home works without an API key and has no horizontal overflow', async ({ page }) => {
@@ -51,7 +51,7 @@ test('sample details, calendar download, save, reload and removal', async ({ pag
 });
 
 test('shared endpoints survive reload', async ({ page }) => {
-  await page.goto('/#plan?from=Helsinki+Central&to=Tampere');
+  await page.goto('/?preview=1#plan?from=Helsinki+Central&to=Tampere');
   await page.reload();
   await expect(page.getByRole('combobox', { name: 'To', exact: true })).toHaveValue('Tampere');
   await page.getByRole('button', { name: 'Find my way' }).click();

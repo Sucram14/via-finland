@@ -6,7 +6,17 @@ Push this repository to `Sucram14/via-finland` on `main`. In Settings → Pages,
 
 The workflow uses Node 24, `npm ci`, type checking, lint, unit/API tests, a Vite build and Playwright flows. It needs no API key. The build job has read-only contents access; the deploy job has Pages and OIDC permissions.
 
-## Live backend
+## Deployed Worker backend
+
+The Pages app defaults to https://via-finland-api-sucram14.agreeablepartridge16.chatgpt.site. Source lives in `backend/`. The service is deployed through Sites as an ES module Worker. Build with `cd backend && npm ci && npm run build`; test with `npm test`. Do not deploy the `.test-build` output.
+
+Set `DIGITRANSIT_KEY` as a **secret runtime environment variable**, `ALLOWED_ORIGINS=https://sucram14.github.io`, and `LOG_LEVEL=warn`. Redeploy after changing environment settings. The frontend needs no key or rebuild. Until activation, `/api/health` returns `configured:false`, and live searches return a clear 503 setup error. No sample data is served by this backend.
+
+Register at the Digitransit portal, subscribe to a product including Routing v2 and Geocoding, and find the subscription key under Profile. Never paste the key into chat, GitHub, frontend settings, or a public build variable. Validate address searches and current journeys after activation.
+
+The Worker shares the original provider/domain code via its vendored snapshot. Keep that snapshot synchronized when updating adapters. Its current rate limiter is per isolate; add a shared limiter before scaling traffic.
+
+## Alternative Next.js backend
 
 The root is a complete Next.js application. Configure a compatible host with:
 
@@ -33,13 +43,13 @@ docker build -t via-finland .
 docker run --env-file .env.local -p 3000:3000 via-finland
 ```
 
-TLS, process supervision, monitoring and secrets are supplied by your hosting environment. No resources are provisioned by this repository.
+TLS, process supervision, monitoring and secrets are supplied by your hosting environment. The published app uses the separately hosted Worker described above.
 
 ## Smoke check
 
 - Open Pages at phone and desktop sizes and reload a `#saved` link.
-- Confirm Preview and illustrative labels before configuring a server.
-- Connect the server and verify a current Helsinki Central → Airport journey and station departures against official information.
+- Confirm the automatic backend connection and setup-required notice if no key is configured. Use `?preview=1` only for labelled examples.
+- Activate the provider key, then verify a current Helsinki Central → Airport journey and station departures against official information.
 - Check a regional, rural and long-distance journey, including operator errors, cancellations, unknown fares and accessibility.
 - Check keyboard access, languages, saving, calendar and sharing.
 - Test offline access after a complete online visit. Only already loaded assets and saved data are promised; live transport and map tiles are not cached.

@@ -8,14 +8,15 @@ A connected public transport app for Finland, designed to grow country by countr
 
 ![VIA desktop preview](docs/screens/pages-home-1440.png)
 
-## Two runnable applications
+## Applications and service
 
 | Application | Location | Purpose |
 |---|---|---|
-| GitHub Pages app | `web/` | Responsive product preview; optional live backend connection |
+| GitHub Pages app | `web/` | Address-based journey planner connected to the Finland backend |
+| Deployed transport API | `backend/` | Worker service for geocoding, routing and transport data; server secret required |
 | Full live app and API | `src/` | Next.js app with Digitransit routing, geocoding, departures, stop details, alerts, bikes and supported live vehicle feeds |
 
-The Pages preview needs **no account or key**. Its sample journeys are explicitly labelled illustrations, not real services or timetables. Live data requires a separately deployed server. GitHub Pages serves static files and cannot execute the Next.js API.
+The Pages app defaults to the deployed [Finland backend](https://via-finland-api-sucram14.agreeablepartridge16.chatgpt.site). **Activation still requires the owner’s Digitransit key.** Until configured, searches show an explicit setup error. Live API failures never fall back to example journeys. GitHub Pages serves the frontend; the separate Worker runs the API. Explicit `?preview=1` enables labelled examples for development.
 
 ## Included
 
@@ -23,7 +24,7 @@ The Pages preview needs **no account or key**. Its sample journeys are explicitl
 - Train, bus, tram, metro and ferry filters; accessibility, walking and transfer preferences.
 - MapLibre map, route details, operator ticket links, source labels and unknown-fare handling.
 - Departures and provider disruption alerts when a live backend is connected.
-- Saved journeys on the device, shareable station searches and calendar export.
+- Saved journeys on the device, shareable address searches with coordinates and calendar export.
 - Multi-stop trip builder, with each leg planned independently.
 - Finnish, Swedish and English core controls; the full Next.js application has broader translations.
 - Mobile layouts, keyboard suggestions, semantic forms, focus states and reduced-motion support.
@@ -42,7 +43,7 @@ npm ci
 npm run pages:dev
 ```
 
-Open the address printed by Vite. Try **Helsinki Central → Helsinki Airport**, **Tampere** or **Turku**. Other sample corridors are in `web/data.ts`. Preview searches never invent arbitrary connections for unsupported pairs.
+Open the address printed by Vite. Live search accepts a street, number and city, for example **Mannerheimintie 1, Helsinki**. Select a geocoded suggestion for both endpoints. For offline UI development, append `?preview=1`; examples are limited to the corridors in `web/data.ts`.
 
 ```bash
 npm run pages:build     # static output: dist-pages/
@@ -50,6 +51,10 @@ npm run pages:preview   # inspect the production build locally
 ```
 
 ## Running live routing
+
+The deployed Worker source, endpoint tests and build instructions are in [`backend/`](backend/README.md). Its runtime secret is configured through the hosting environment, independently from GitHub Pages. `/api/health` reports whether activation is pending. A successful live request is needed to verify the key and subscription.
+
+For the alternative full Next.js application:
 
 1. Register with [Digitransit](https://portal-api.digitransit.fi/) and obtain the appropriate API subscription key.
 2. Copy `.env.example` to `.env.local` and set `DIGITRANSIT_KEY`.
@@ -62,7 +67,7 @@ npm run build
 npm start
 ```
 
-The server can run on a Next.js-compatible host or with the included Dockerfile. See [DEPLOYMENT.md](docs/DEPLOYMENT.md). No paid services, user accounts or API subscriptions are created by this repository.
+The server can run on a Next.js-compatible host or with the included Dockerfile. See [DEPLOYMENT.md](docs/DEPLOYMENT.md). Digitransit account registration and API subscriptions remain the owner’s responsibility.
 
 ## Deploying GitHub Pages
 
@@ -90,6 +95,7 @@ Actual coverage follows available operator feeds, not every bus in Finland. Real
 
 ```text
 web/                    GitHub Pages React app and browser tests
+backend/                Deployed Worker API source and endpoint tests
 src/app/                Full Next.js UI and API routes
 src/providers/          TransitProvider interface and data adapters
 src/domain/             Shared times, fares, ranking, alerts, sharing

@@ -12,3 +12,5 @@ test-results
 /dist-pages
 /web/test-results
 /web/playwright-report
+/backend/dist
+/backend/.test-build

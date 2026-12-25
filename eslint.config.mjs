@@ -13,5 +13,5 @@ export default defineConfig([
     },
   },
   { files: ['src/server/log.ts', 'scripts/**', 'tests/**'], rules: { 'no-console': 'off' } },
-  globalIgnores(['.next/**', 'dist-pages/**', 'node_modules/**', 'public/sw.js', 'web/public/sw.js', 'src/providers/digitransit/graphql-env.d.ts', 'next-env.d.ts', 'playwright-report/**', 'test-results/**', 'docs/**']),
+  globalIgnores(['backend/**', '.next/**', 'dist-pages/**', 'node_modules/**', 'public/sw.js', 'web/public/sw.js', 'src/providers/digitransit/graphql-env.d.ts', 'next-env.d.ts', 'playwright-report/**', 'test-results/**', 'docs/**']),
 ]);

@@ -7,7 +7,7 @@ export const en = {
   preview: 'Explore sample journeys. Times and routes are illustrative, not travel information.',
   popular: 'A few places to start', popularSub: 'One search. Every part of the journey.',
   settings: 'Settings', language: 'Language', close: 'Close', save: 'Save journey', remove: 'Remove',
-  noRoutes: 'No connections to show', noRoutesSub: 'The preview has selected example routes. Try Helsinki Central to Helsinki Airport, Tampere or Turku. Live coverage depends on the connected provider.',
+  noRoutes: 'No connections to show', noRoutesSub: 'Check the selected addresses and departure time. Some services run infrequently. Coverage depends on the operators’ published data.',
   details: 'Journey details', back: 'Back to connections', change: 'changes', direct: 'Direct',
   share: 'Share journey', calendar: 'Add to calendar', operator: 'Check tickets with the operator',
   savedTitle: 'Good journeys, kept close.', savedSub: 'Your saved journeys stay on this device. No account needed.',
@@ -18,7 +18,7 @@ export const en = {
   add: 'Add a stop', tripPlan: 'Plan this leg', reset: 'Reset trip',
   coverage: 'Finland, connected.', coverageSub: 'Local streets to long-distance adventures. Built to bring the connections together.',
   offline: 'You’re offline. Saved journeys and the preview remain available once cached. Live information needs a connection.',
-  loading: 'Finding your connections…', live: 'Connected backend', source: 'Data source',
+  loading: 'Finding your connections…', live: 'Finland public transport', source: 'Data source',
 };
 export type Copy = typeof en;
 export const fi: Copy = {
